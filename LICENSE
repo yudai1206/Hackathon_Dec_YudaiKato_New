@@ -1,0 +1,18 @@
+YOKOZE RIVER NETWORK — ライセンス / Licenses
+
+1. 河川網データ（data/processed/ 以下：river_network.geojson、confluences.geojson、
+   network_summary.json、validation.md）
+   OpenStreetMap のデータから作成した派生データベースです。
+   Open Database License (ODbL) 1.0 で提供します。
+   https://opendatacommons.org/licenses/odbl/1-0/
+   出典表示：© OpenStreetMap contributors
+
+2. data/raw/osm_waterways_yokoze_20261220.json
+   OpenStreetMap からの取得データ。ODbL 1.0。© OpenStreetMap contributors
+
+3. ソースコード（*.html, *.css, *.js, *.py）
+   MIT License（LICENSE-CODE を参照）
+
+4. 文章・画像（README.md、docs/）
+   CC BY 4.0。ただし画面の画像は地理院タイルと OpenStreetMap のデータを含むため、
+   それぞれの出典表示とライセンス（OSM 部分は ODbL）に従ってください。

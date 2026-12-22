@@ -1,0 +1,248 @@
+{
+  "title": "YOKOZE RIVER NETWORK",
+  "generated_utc": "2026-12-22T03:24:45+00:00",
+  "source": {
+    "file": "osm_waterways_yokoze_20261220.json",
+    "timestamp_osm_base": "2026-12-20T06:51:04Z",
+    "bbox_swne": [
+      35.93,
+      139.07,
+      36.02,
+      139.18
+    ],
+    "license": "ODbL-1.0",
+    "attribution": "© OpenStreetMap contributors"
+  },
+  "bounds": [
+    139.0889518,
+    35.932485,
+    139.168199,
+    36.0231082
+  ],
+  "mouth": {
+    "node": 1048374365,
+    "lon": 139.1104813,
+    "lat": 36.0231082
+  },
+  "totals": {
+    "network_length_m": 70928.6,
+    "main_unit_length_m": 20128.6,
+    "main_named_length_m": 18630.8,
+    "tributaries": 49,
+    "tributaries_named": 23,
+    "tributaries_unnamed": 26,
+    "direct_tributaries": 28,
+    "confluences": 49,
+    "segments": 137,
+    "osm_ways": 124,
+    "sources": 50
+  },
+  "levels": {
+    "1": 28,
+    "2": 17,
+    "3": 3,
+    "4": 1
+  },
+  "strahler": {
+    "adopted": true,
+    "max": 4,
+    "main_at_mouth": 4,
+    "by_order": {
+      "1": {
+        "segments": 76,
+        "length_m": 36779.1
+      },
+      "2": {
+        "segments": 33,
+        "length_m": 17950.5
+      },
+      "3": {
+        "segments": 20,
+        "length_m": 10918.3
+      },
+      "4": {
+        "segments": 8,
+        "length_m": 5280.7
+      }
+    }
+  },
+  "checks": {
+    "single_outlet": true,
+    "loops": 0,
+    "bifurcations": 0,
+    "direction_mismatch": 1,
+    "sources_outside_bbox": 0,
+    "length_outside_bbox_m": 1463.0,
+    "mouth_in_bbox": false
+  },
+  "named_units": [
+    {
+      "name": "横瀬川",
+      "length_m": 20128.6,
+      "level": 0,
+      "max_order": 4,
+      "into": null
+    },
+    {
+      "name": "生川",
+      "length_m": 6352.1,
+      "level": 1,
+      "max_order": 2,
+      "into": "横瀬川"
+    },
+    {
+      "name": "曽沢",
+      "length_m": 4651.6,
+      "level": 1,
+      "max_order": 2,
+      "into": "横瀬川"
+    },
+    {
+      "name": "兎沢",
+      "length_m": 3011.6,
+      "level": 1,
+      "max_order": 2,
+      "into": "横瀬川"
+    },
+    {
+      "name": "大棚川",
+      "length_m": 2397.2,
+      "level": 1,
+      "max_order": 2,
+      "into": "横瀬川"
+    },
+    {
+      "name": "小島沢川",
+      "length_m": 1976.5,
+      "level": 1,
+      "max_order": 1,
+      "into": "横瀬川"
+    },
+    {
+      "name": "マサイ沢",
+      "length_m": 1593.1,
+      "level": 1,
+      "max_order": 1,
+      "into": "横瀬川"
+    },
+    {
+      "name": "大指沢",
+      "length_m": 1398.0,
+      "level": 2,
+      "max_order": 1,
+      "into": "生川"
+    },
+    {
+      "name": "長芦沢",
+      "length_m": 1343.4,
+      "level": 1,
+      "max_order": 2,
+      "into": "横瀬川"
+    },
+    {
+      "name": "牛喰沢",
+      "length_m": 1341.9,
+      "level": 1,
+      "max_order": 1,
+      "into": "横瀬川"
+    },
+    {
+      "name": "六番沢",
+      "length_m": 1216.1,
+      "level": 1,
+      "max_order": 1,
+      "into": "横瀬川"
+    },
+    {
+      "name": "処花沢",
+      "length_m": 1118.9,
+      "level": 1,
+      "max_order": 2,
+      "into": "横瀬川"
+    },
+    {
+      "name": "大入沢",
+      "length_m": 1112.1,
+      "level": 2,
+      "max_order": 1,
+      "into": "名称なし #5"
+    },
+    {
+      "name": "二二九沢",
+      "length_m": 1111.8,
+      "level": 1,
+      "max_order": 1,
+      "into": "横瀬川"
+    },
+    {
+      "name": "木の間沢",
+      "length_m": 1082.4,
+      "level": 1,
+      "max_order": 3,
+      "into": "横瀬川"
+    },
+    {
+      "name": "井戸の入沢",
+      "length_m": 1045.3,
+      "level": 1,
+      "max_order": 1,
+      "into": "横瀬川"
+    },
+    {
+      "name": "大崩沢",
+      "length_m": 817.9,
+      "level": 1,
+      "max_order": 2,
+      "into": "横瀬川"
+    },
+    {
+      "name": "中津沢",
+      "length_m": 764.1,
+      "level": 2,
+      "max_order": 2,
+      "into": "兎沢"
+    },
+    {
+      "name": "倉掛沢",
+      "length_m": 630.7,
+      "level": 1,
+      "max_order": 1,
+      "into": "横瀬川"
+    },
+    {
+      "name": "白沢",
+      "length_m": 548.4,
+      "level": 2,
+      "max_order": 1,
+      "into": "生川"
+    },
+    {
+      "name": "城谷沢",
+      "length_m": 548.0,
+      "level": 2,
+      "max_order": 1,
+      "into": "生川"
+    },
+    {
+      "name": "中野沢",
+      "length_m": 502.4,
+      "level": 2,
+      "max_order": 1,
+      "into": "生川"
+    },
+    {
+      "name": "舟久保沢",
+      "length_m": 470.3,
+      "level": 3,
+      "max_order": 1,
+      "into": "中津沢"
+    },
+    {
+      "name": "永井谷",
+      "length_m": 374.7,
+      "level": 1,
+      "max_order": 1,
+      "into": "横瀬川"
+    }
+  ]
+}

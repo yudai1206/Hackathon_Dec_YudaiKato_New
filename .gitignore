@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+# ZIP展開の一時ファイル（原本ZIPそのものはコミットする）
+data/raw/_extract/
+tmp/

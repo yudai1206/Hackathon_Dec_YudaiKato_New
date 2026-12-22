@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>YOKOZE RIVER NETWORK</title>
+<meta name="description" content="横瀬川とその支流のネットワーク構造（延長・合流点・ストレーラー次数）を OpenStreetMap の水路データから可視化するWebマップ">
+<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5.6.0/dist/maplibre-gl.css">
+<link rel="stylesheet" href="./css/style.css">
+<link rel="icon" href="data:,">
+</head>
+<body>
+<div id="map" role="region" aria-label="横瀬川の河川網の地図"></div>
+
+<aside id="panel" aria-label="河川網の概要">
+  <header>
+    <h1>YOKOZE <span>RIVER NETWORK</span></h1>
+    <p class="lead">横瀬川と支流のつながりを、OpenStreetMap の水路から解析</p>
+  </header>
+
+  <section class="stats" aria-label="集計">
+    <div class="stat"><div class="v" id="sLen">—</div><div class="k">総河川延長</div></div>
+    <div class="stat"><div class="v" id="sTrib">—</div><div class="k">支流数</div></div>
+    <div class="stat"><div class="v" id="sConf">—</div><div class="k">合流地点数</div></div>
+    <div class="stat"><div class="v" id="sMain">—</div><div class="k">本流（横瀬川）</div></div>
+  </section>
+  <p class="note" id="sNote"></p>
+
+  <section aria-label="表示">
+    <h2>色と線幅</h2>
+    <div class="seg" role="group" aria-label="色の基準">
+      <button type="button" data-mode="strahler" aria-pressed="true">ストレーラー次数</button>
+      <button type="button" data-mode="level" aria-pressed="false">支流レベル</button>
+    </div>
+    <ul class="legend" id="legend"></ul>
+    <p class="hint">線をクリックすると、河川の名称と算出した延長を表示します。</p>
+  </section>
+
+  <section id="info" aria-live="polite" hidden></section>
+
+  <details>
+    <summary>分析対象範囲と制約</summary>
+    <ul class="small" id="limits"></ul>
+  </details>
+  <details>
+    <summary>解析方法</summary>
+    <ol class="small">
+      <li>OSM の <code>waterway=river / stream</code> の way を、2本以上が共有するノード（合流点）で区間に分割。</li>
+      <li>データ中の <code>name=横瀬川</code> の下流端を根として、共有ノードでつながる区間を上流へたどり、河川網とする。荒川など、そこにつながらない水路は含めない。</li>
+      <li>環（ループ）・分流・取得範囲外の水源がないことを確かめ、河口を根とする木として流向を決める。</li>
+      <li>延長は WGS84 楕円体上の測地線長（pyproj.Geod）の合計。</li>
+      <li>ストレーラー次数：水源の区間を1、同じ次数の2本が合流したら+1、異なる次数なら大きい方を引き継ぐ。</li>
+      <li>河川単位：合流点から上流へ、同じ名前の枝を優先して続け、同名がなければ名前のない枝のうち上流延長が最長のものを続ける。本流（横瀬川）以外の単位を支流と数える。支流レベルは、本流に直接入るものを1とし、そこへ入るものを2、のように数える。</li>
+      <li>合流地点：2本以上の区間が流れ込むノード。</li>
+    </ol>
+  </details>
+  <details open>
+    <summary>出典・ライセンス</summary>
+    <ul class="small">
+      <li>河川データ：© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>。<a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener">ODbL 1.0</a>。本サイトの河川網データ（<code>data/processed/</code>）も OSM の派生データベースとして ODbL で提供します。</li>
+      <li>OSM の水路の多くは、国土数値情報（河川データ、平成18年）を OSM に取り込んだもの（<code>source=KSJ2</code>）。</li>
+      <li id="srcDate"></li>
+      <li>背景・地形：<a href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank" rel="noopener">地理院タイル</a>（淡色地図、標高タイル）。</li>
+    </ul>
+  </details>
+</aside>
+
+<script src="https://unpkg.com/maplibre-gl@5.6.0/dist/maplibre-gl.js"></script>
+<script type="module" src="./js/app.js"></script>
+</body>
+</html>
